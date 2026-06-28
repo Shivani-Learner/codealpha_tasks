@@ -1,0 +1,35 @@
+def get_bot_response(user_input):
+    # Convert input to lowercase to make the chatbot case-insensitive
+    user_input = user_input.lower().strip()
+    
+    # Predefined rules and replies
+    if user_input in ["hello", "hi", "hey"]:
+        return "Hi there!"
+    elif user_input in ["how are you", "how's it going"]:
+        return "I'm fine, thanks! How can I help you today?"
+    elif user_input in ["bye", "goodbye", "exit"]:
+        return "Goodbye!"
+    else:
+        return "I'm sorry, I don't understand that. Try saying 'hello', 'how are you', or 'bye'."
+
+def start_chatbot():
+    print("🤖 Chatbot: Hello! I am a simple rule-based chatbot. Type 'bye' to exit.")
+    
+    # Infinite loop to keep the conversation going until the user says bye
+    while True:
+        # Get input from the user
+        user_message = input("You: ")
+        
+        # Get the bot's response based on the input
+        bot_reply = get_bot_response(user_message)
+        
+        # Print the bot's response
+        print(f"🤖 Chatbot: {bot_reply}")
+        
+        # Break the loop if the user wants to say goodbye
+        if user_message.lower().strip() in ["bye", "goodbye", "exit"]:
+            break
+
+# Run the chatbot
+if __name__ == "__main__":
+    start_chatbot()
